@@ -10,6 +10,6 @@ class DashboardController extends BaseController
             return redirect()->to('/login');
         }
 
-        return view('layout/header') . view('dashboard');
+        return view('dashboard');
     }
 }
