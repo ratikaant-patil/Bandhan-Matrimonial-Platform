@@ -58,3 +58,29 @@ $routes->get(
 
 $routes->post('api/signup', 'Api\UsersController::signup');
 $routes->post('api/login', 'Api\UsersController::login');
+
+
+
+$routes->group('api/profile', function ($routes) {
+
+    // Profile
+    $routes->get('(:num)', 'Api\ProfileController::getProfile/$1');
+    $routes->post('update', 'Api\ProfileController::updateProfile');
+
+    // Password
+    $routes->post('change-password', 'Api\ProfileController::changePassword');
+
+    // Images
+    $routes->post('upload-images', 'Api\ProfileController::uploadImages');
+    $routes->delete('delete-image/(:num)', 'Api\ProfileController::deleteImage/$1');
+    $routes->get('image/(:num)', 'Api\ProfileController::viewImage/$1');
+
+    // Biodata
+    $routes->post('upload-biodata', 'Api\ProfileController::uploadBiodata');
+    $routes->delete('delete-biodata', 'Api\ProfileController::deleteBiodata');
+    $routes->get('biodata', 'Api\ProfileController::viewBiodata');
+
+    // Account
+    $routes->delete('delete-account', 'Api\ProfileController::deleteAccount');
+
+});
