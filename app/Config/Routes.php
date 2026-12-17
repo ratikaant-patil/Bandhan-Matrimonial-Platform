@@ -53,3 +53,8 @@ $routes->get(
     'AdvertisementController::image/$1'
 );
 
+
+
+
+$routes->post('api/signup', 'Api\UsersController::signup');
+$routes->post('api/login', 'Api\UsersController::login');

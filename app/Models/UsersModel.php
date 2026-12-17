@@ -14,6 +14,7 @@ class UsersModel extends Model
         'gender',
         'name',
         'mobile',
+        'password',
         'status',
         'expiry_at',
         'images_uploaded'
