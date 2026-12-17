@@ -1,0 +1,14 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /bandhan/
+
+    # Allow assets directly from project root
+    RewriteRule ^assets/(.*)$ assets/$1 [L]
+
+    # Avoid rewriting requests already targeting public
+    RewriteCond %{REQUEST_URI} !^/bandhan/public/
+    
+    # Rewrite all other requests to public folder
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
