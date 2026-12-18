@@ -1,11 +1,9 @@
+
 <?php
 $activeMenu = 'users';
 ?>
 
-
 <?= $this->include('layout/header') ?>
-
-
 
 <style>
     .users-page {
@@ -198,6 +196,26 @@ $activeMenu = 'users';
         color: #dc2626;
     }
 
+    .activate-action {
+        background: #dcfce7;
+        color: #15803d;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .deactivate-action {
+        background: #fff0d9;
+        color: #c27803;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
     .empty-state {
         text-align: center;
         padding: 55px 15px;
@@ -384,14 +402,48 @@ $activeMenu = 'users';
 
                             <td class="text-center">
 
-                                <a href="<?= base_url('users/view/' . $user['id']) ?>"
+                                <!-- View -->
+                                <a href="<?= base_url('api/action/profile/' . $user['id']) ?>"
                                    class="user-action view-action"
                                    title="View User">
 
                                     <i class="fa-solid fa-eye"></i>
-
                                 </a>
 
+                                <!-- Activate / Deactivate -->
+                                <form action="<?= base_url('users/toggle-status/' . $user['id']) ?>"
+                                      method="post"
+                                      style="display:inline;">
+
+                                    <?= csrf_field() ?>
+
+                                    <?php if ($user['status'] === 'active'): ?>
+
+                                        <button type="submit"
+                                                class="deactivate-action"
+                                                onclick="return confirm('Are you sure you want to deactivate this user?')">
+
+                                            <i class="fa-solid fa-ban me-1"></i>
+                                            Deactivate
+
+                                        </button>
+
+                                    <?php else: ?>
+
+                                        <button type="submit"
+                                                class="activate-action"
+                                                onclick="return confirm('Are you sure you want to activate this user?')">
+
+                                            <i class="fa-solid fa-check me-1"></i>
+                                            Activate
+
+                                        </button>
+
+                                    <?php endif; ?>
+
+                                </form>
+
+                                <!-- Delete -->
                                 <button type="button"
                                         class="user-action delete-action"
                                         title="Delete User"

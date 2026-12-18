@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Controllers;
+use App\Models\UsersModel;
+use App\Models\AdvertisementModel;
 
 class DashboardController extends BaseController
 {   
@@ -10,6 +12,16 @@ class DashboardController extends BaseController
             return redirect()->to('/login');
         }
 
-        return view('dashboard');
+        $userModel = new UsersModel();
+        $advertisementModel = new AdvertisementModel();
+
+        $data = [
+            'totalMale' => $userModel->where('gender', 'male')->countAllResults(),
+            'totalFemale' => $userModel->where('gender', 'female')->countAllResults(),
+            'inactiveUsers' => $userModel->where('status', 'inactive')->countAllResults(),
+            'advertisement' => $advertisementModel->select('*')->countAllResults(),
+        ];
+
+        return view('dashboard' , $data);
     }
 }

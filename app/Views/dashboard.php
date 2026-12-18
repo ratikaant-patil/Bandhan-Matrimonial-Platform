@@ -425,7 +425,7 @@ $activeMenu = 'dashboard';
 
                 <div class="stat-label">Total Male Users</div>
 
-                <h3 class="stat-number">0</h3>
+                <h3 class="stat-number"><?= $totalMale; ?></h3>
 
                 <div class="stat-bottom">
                     <i class="fa-solid fa-users"></i>
@@ -455,7 +455,7 @@ $activeMenu = 'dashboard';
 
                 <div class="stat-label">Total Female Users</div>
 
-                <h3 class="stat-number">0</h3>
+                <h3 class="stat-number"><?= $totalFemale; ?></h3>
 
                 <div class="stat-bottom">
                     <i class="fa-solid fa-users"></i>
@@ -485,7 +485,7 @@ $activeMenu = 'dashboard';
 
                 <div class="stat-label">Inactive Users</div>
 
-                <h3 class="stat-number">0</h3>
+                <h3 class="stat-number"><?= $inactiveUsers ; ?></h3>
 
                 <div class="stat-bottom">
                     <i class="fa-solid fa-circle-exclamation"></i>
@@ -515,7 +515,7 @@ $activeMenu = 'dashboard';
 
                 <div class="stat-label">Advertisements</div>
 
-                <h3 class="stat-number">0</h3>
+                <h3 class="stat-number"><?= $advertisement ; ?></h3>
 
                 <div class="stat-bottom">
                     <i class="fa-solid fa-rectangle-ad"></i>

@@ -64,10 +64,23 @@ class AuthenticationController extends BaseController
 
         $session->set([
             'admin_id'    => $admin['id'],
+            'role'        => 'admin',
             'isLoggedIn'  => true
         ]);
 
         unset($admin['password']);
+
+
+       // Update expired users when admin logs in
+$db = \Config\Database::connect();
+
+$db->query("
+    UPDATE users
+    SET status = 'inactive'
+    WHERE expiry_at IS NOT NULL
+    AND expiry_at <= NOW()
+    AND status = 'active'
+");
 
         return $this->loginResponse(
             $isJson, true, 'Login successful.', 200, $admin

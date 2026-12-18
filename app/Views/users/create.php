@@ -280,6 +280,20 @@ $activeMenu = 'users';
 
                 <div class="row g-3">
 
+                <div class="col-md-6">
+                        <label class="form-label">
+                            Full Name <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter full name"
+                               value="<?= esc(old('name') ?? '') ?>"
+                               required>
+                    </div>
+
+
                     <div class="col-md-6">
                         <label class="form-label">
                             Gender <span class="required-star">*</span>
@@ -292,18 +306,40 @@ $activeMenu = 'users';
                         </select>
                     </div>
 
+
+                     <div class="col-md-6">
+    <label class="form-label">
+        Caste <span class="required-star">*</span>
+    </label>
+
+    <select name="caste_id" class="form-select" required>
+        <option value="">Select Caste</option>
+
+        <?php foreach ($castes as $caste): ?>
+            <option value="<?= esc($caste['id']) ?>"
+                <?= old('caste_id') == $caste['id'] ? 'selected' : '' ?>>
+                <?= esc($caste['name']) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+</div>
+                    
+
                     <div class="col-md-6">
                         <label class="form-label">
-                            Full Name <span class="required-star">*</span>
+                            Date Of Birth <span class="required-star">*</span>
                         </label>
 
-                        <input type="text"
-                               name="name"
-                               class="form-control"
-                               placeholder="Enter full name"
-                               value="<?= esc(old('name') ?? '') ?>"
-                               required>
+                        <input type="date"
+       name="dob"
+       class="form-control"
+       value="<?= esc(old('dob') ?? '') ?>"
+       required>
+
                     </div>
+                    
+
+                    
 
                     <div class="col-md-6">
                         <label class="form-label">
@@ -320,6 +356,19 @@ $activeMenu = 'users';
 
                     <div class="col-md-6">
                         <label class="form-label">
+                            Password <span class="required-star">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter Password"
+                               value="<?= esc(old('password') ?? '') ?>"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
                             Account Status <span class="required-star">*</span>
                         </label>
 
@@ -329,18 +378,7 @@ $activeMenu = 'users';
                         </select>
                     </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label">Expiry Date</label>
-
-                        <input type="datetime-local"
-                               name="expiry_at"
-                               class="form-control"
-                               value="<?= esc(old('expiry_at') ?? '') ?>">
-
-                        <small class="form-hint">
-                            Set the date and time when this account expires.
-                        </small>
-                    </div>
+                  
 
                 </div>
 

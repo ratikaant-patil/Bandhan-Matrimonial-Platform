@@ -37,7 +37,14 @@ class UsersController extends BaseController
             return redirect()->to('/login');
         }
 
-        return view('users/create');
+        $casteModel = new \App\Models\CasteModel();
+
+        return view('users/create', [
+            'castes' => $casteModel
+                ->where('status', '1')
+                ->orderBy('name', 'ASC')
+                ->findAll()
+        ]);
     }
 
     public function store()
@@ -51,13 +58,20 @@ class UsersController extends BaseController
         $name = trim($this->request->getPost('name') ?? '');
         $mobile = trim($this->request->getPost('mobile') ?? '');
         $status = $this->request->getPost('status');
-        $expiryAt = $this->request->getPost('expiry_at');
+        $expiryAt = date('Y-m-d H:i:s', strtotime('+15 days'));
+
+        $casteId = $this->request->getPost('caste_id');
+        $dob = $this->request->getPost('dob');
+        $password = $this->request->getPost('password');
 
         // Basic validation
         if (
             !in_array($gender, ['male', 'female'], true) ||
             $name === '' ||
             $mobile === '' ||
+            $password === '' ||
+            empty($casteId) ||
+            empty($dob) ||
             !in_array($status, ['active', 'inactive'], true)
         ) {
             return redirect()->back()
@@ -162,13 +176,16 @@ class UsersController extends BaseController
 
             // Insert user
             $userId = $usersModel->insert([
-                'gender' => $gender,
-                'name' => $name,
-                'mobile' => $mobile,
-                'status' => $status,
-                'expiry_at' => !empty($expiryAt)
-                    ? $expiryAt
-                    : null,
+                'gender'          => $gender,
+                'caste_id'        => $casteId,
+                'dob'             => $dob,
+                'name'            => $name,
+                'mobile'          => $mobile,
+                'password'        => $password,
+                'status'          => $status,
+                'expiry_at'       => !empty($expiryAt)
+                                        ? str_replace('T', ' ', $expiryAt)
+                                        : null,
                 'images_uploaded' => count($images)
             ]);
 
@@ -256,4 +273,57 @@ class UsersController extends BaseController
                 ->with('error', 'Something went wrong while creating user.');
         }
     }
+
+
+        
+  
+public function toggleStatus($id)
+{
+    if (
+        !session()->get('isLoggedIn') ||
+        session()->get('role') !== 'admin'
+    ) {
+        return redirect()->to('/login');
+    }
+
+    $usersModel = new \App\Models\UsersModel();
+
+    $user = $usersModel->find($id);
+
+    if (!$user) {
+        return redirect()->back()->with('error', 'User not found.');
+    }
+
+    if ($user['status'] === 'active') {
+
+        $newStatus = 'inactive';
+
+        $updateData = [
+            'status' => $newStatus
+        ];
+
+    } else {
+
+        // Activate user for 15 days
+        $expiryDate = date('Y-m-d H:i:s', strtotime('+15 days'));
+
+        $updateData = [
+            'status'    => 'active',
+            'expiry_at' => $expiryDate
+        ];
+    }
+
+    $usersModel->update($id, $updateData);
+
+    return redirect()->back()->with(
+        'success',
+        $updateData['status'] === 'active'
+            ? 'User activated successfully for 15 days.'
+            : 'User deactivated successfully.'
+    );
+}
+
+
+
+
 }

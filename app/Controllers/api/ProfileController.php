@@ -195,6 +195,12 @@ class ProfileController extends BaseController
             $updateData['gender'] = $gender;
         }
 
+        if (isset($data['dob'])) {
+            $dob = $data['dob'];
+
+            $updateData['dob'] = $dob;
+        }
+
         if (empty($updateData)) {
             return $this->error('Nothing to update.');
         }

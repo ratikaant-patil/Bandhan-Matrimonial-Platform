@@ -24,6 +24,13 @@ $routes->get(
     'AuthenticationController::logout'
 );
 
+
+$routes->get('caste', 'CasteController::index');
+$routes->post('caste/insert', 'CasteController::insert');
+$routes->post('caste/delete/(:num)', 'CasteController::delete/$1');
+
+
+
 $routes->get('users', 'UsersController::index');
 $routes->get('users/create', 'UsersController::create');
 $routes->post('users/store', 'UsersController::store');
@@ -84,3 +91,16 @@ $routes->group('api/profile', function ($routes) {
     $routes->delete('delete-account', 'Api\ProfileController::deleteAccount');
 
 });
+
+
+$routes->post('api/update-profile', 'Api\UsersController::updateProfile');
+
+
+$routes->get('api/action', 'Api\ActionController::index');
+$routes->match(['get', 'post'], 'api/action/search', 'Api\ActionController::search');
+$routes->match(['get', 'post'], 'api/action/profile/(:num)', 'Api\ActionController::profile/$1');
+
+$routes->get('api/action/image/(:num)', 'Api\ActionController::image/$1');
+$routes->get('api/action/biodata/(:num)', 'Api\ActionController::biodata/$1');
+
+$routes->post('users/toggle-status/(:num)', 'UsersController::toggleStatus/$1');

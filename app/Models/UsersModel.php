@@ -12,6 +12,8 @@ class UsersModel extends Model
 
     protected $allowedFields = [
         'gender',
+        'caste_id',
+        'dob',
         'name',
         'mobile',
         'password',
