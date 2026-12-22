@@ -34,6 +34,8 @@ $routes->post('caste/delete/(:num)', 'CasteController::delete/$1');
 $routes->get('users', 'UsersController::index');
 $routes->get('users/create', 'UsersController::create');
 $routes->post('users/store', 'UsersController::store');
+$routes->get('users/delete/(:num)', 'UsersController::delete/$1');
+
 
 $routes->get(
     'advertisements',

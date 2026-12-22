@@ -324,6 +324,88 @@ public function toggleStatus($id)
 }
 
 
+public function delete($id)
+{
+    if (
+        !session()->get('isLoggedIn') ||
+        session()->get('role') !== 'admin'
+    ) {
+        return redirect()->to('/login');
+    }
+
+    $usersModel = new UsersModel();
+    $imagesModel = new UserImagesModel();
+    $bioModel = new UserBioDataModel();
+
+    $user = $usersModel->find($id);
+
+    if (!$user) {
+        return redirect()->back()->with('error', 'User not found.');
+    }
+
+    $db = \Config\Database::connect();
+
+    $directory = WRITEPATH . 'uploads/users/' . $id . '/';
+
+    try {
+        $db->transBegin();
+
+        // Delete image records
+        $imagesModel->where('user_id', $id)->delete();
+
+        // Delete biodata records
+        $bioModel->where('user_id', $id)->delete();
+
+        // Delete user record
+        $usersModel->delete($id);
+
+        if ($db->transStatus() === false) {
+            throw new \RuntimeException('Database deletion failed.');
+        }
+
+        $db->transCommit();
+
+        // Delete all uploaded files and subdirectories
+        if (is_dir($directory)) {
+            \CodeIgniter\Files\FileCollection::class; // No operation
+
+            $deleteDirectory = function ($path) use (&$deleteDirectory) {
+                if (!is_dir($path)) {
+                    return;
+                }
+
+                foreach (array_diff(scandir($path), ['.', '..']) as $item) {
+                    $itemPath = $path . DIRECTORY_SEPARATOR . $item;
+
+                    if (is_dir($itemPath)) {
+                        $deleteDirectory($itemPath);
+                    } else {
+                        unlink($itemPath);
+                    }
+                }
+
+                rmdir($path);
+            };
+
+            $deleteDirectory($directory);
+        }
+
+        return redirect()->to('/users')
+            ->with('success', 'User and all associated files deleted successfully.');
+
+    } catch (\Throwable $e) {
+        if ($db->transStatus() !== false) {
+            $db->transRollback();
+        }
+
+        log_message('error', 'User deletion error: ' . $e->getMessage());
+
+        return redirect()->back()
+            ->with('error', 'Unable to delete user.');
+    }
+}
+
+
 
 
 }

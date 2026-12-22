@@ -444,14 +444,11 @@ $activeMenu = 'users';
                                 </form>
 
                                 <!-- Delete -->
-                                <button type="button"
-                                        class="user-action delete-action"
-                                        title="Delete User"
-                                        onclick="deleteUser(<?= (int)$user['id'] ?>)">
-
-                                    <i class="fa-solid fa-trash"></i>
-
-                                </button>
+                                <a href="<?= base_url('users/delete/' . $user['id']) ?>"
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Are you sure you want to permanently delete this user and all their files?');">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </a>
 
                             </td>
 

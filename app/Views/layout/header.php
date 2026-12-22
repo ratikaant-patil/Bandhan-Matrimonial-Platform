@@ -327,7 +327,7 @@ $adminName = session()->get('admin_name') ?? 'Admin';
 
     <div class="admin-brand">
         <i class="fa-solid fa-heart"></i>
-        Marriage<span>.Bureau</span>
+        Ban<span>Dhan</span>
     </div>
 
     <div class="sidebar-label">MAIN MENU</div>
@@ -343,6 +343,12 @@ $adminName = session()->get('admin_name') ?? 'Admin';
         <i class="fa-solid fa-users"></i>
         Manage Users
     </a>
+
+    <a href="<?= base_url('/api/action') ?>"
+   class="sidebar-link <?= $activeMenu === 'apiAction' ? 'active' : '' ?>">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search Users
+</a>
 
     <a href="<?= base_url('advertisements') ?>"
        class="sidebar-link <?= $activeMenu === 'advertisements' ? 'active' : '' ?>">
